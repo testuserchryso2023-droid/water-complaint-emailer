@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पाणीपुरवठा तक्रार — वाशी, पेण, रायगड</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron: #FF6600;
+      --saffron-light: #FFF3EB;
+      --saffron-border: #FFAD7A;
+      --green: #138808;
+      --green-light: #EDFAED;
+      --blue-deep: #000080;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --bg: #FAFAF8;
+      --card-bg: #FFFFFF;
+      --border: #E0DDD5;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    body {
+      font-family: 'Noto Sans', 'Noto Sans Devanagari', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .header {
+      background: var(--blue-deep);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 4px solid var(--saffron);
+    }
+    .flag-strip {
+      display: flex;
+      flex-direction: column;
+      width: 8px;
+      height: 48px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .flag-strip span {
+      flex: 1;
+    }
+    .header h1 {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+    .header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .alert-banner {
+      background: var(--saffron-light);
+      border: 1px solid var(--saffron-border);
+      border-left: 4px solid var(--saffron);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #7a3000;
+      line-height: 1.6;
+    }
+    .alert-banner strong { color: #5a2000; }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+    }
+
+    .preview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .preview-card .card-header {
+      background: #F4F2EE;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gmail-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .card-header span { font-size: 12px; color: var(--text-muted); font-family: monospace; }
+
+    .email-fields {
+      padding: 16px;
+    }
+    .field-row {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #F0EDE8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .field-row:last-child { border-bottom: none; }
+    .field-label {
+      color: var(--text-muted);
+      min-width: 64px;
+      font-size: 12px;
+      padding-top: 1px;
+      font-weight: 600;
+    }
+    .field-value {
+      color: var(--text);
+      flex: 1;
+      word-break: break-word;
+    }
+    .field-value.to-addr {
+      color: var(--blue-deep);
+      font-weight: 600;
+    }
+    .field-value.subject-val {
+      font-weight: 600;
+    }
+    .body-preview {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #2a2a2a;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 6px;
+      font-family: 'Noto Sans', serif;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .btn svg { flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #e65c00; }
+
+    .btn-collector {
+      background: var(--blue-deep);
+      color: #fff;
+    }
+    .btn-collector:hover { background: #00006a; }
+
+    .btn-cmo {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-cmo:hover { background: #0d6a06; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #F4F2EE; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .info-box {
+      background: var(--green-light);
+      border: 1px solid #b8e8b4;
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #0a4a06;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .info-box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+    .portal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .portal-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--blue-deep); }
+    .portal-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .portal-card a { color: var(--saffron); font-weight: 600; word-break: break-all; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      line-height: 1.8;
+    }
+
+    @media (min-width: 480px) {
+      .cta-group { flex-direction: row; flex-wrap: wrap; }
+      .btn { flex: 1; min-width: 180px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="header">
+  <div class="flag-strip">
+    <span style="background:#FF9933;"></span>
+    <span style="background:#FFFFFF;"></span>
+    <span style="background:#138808;"></span>
+  </div>
+  <div>
+    <h1>पाणीपुरवठा तक्रार — वाशी, पेण, रायगड</h1>
+    <p>Water Supply Complaint · Washi, Pen Taluka, Raigad · PIN 402107</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="alert-banner">
+    <strong>⚠ समस्या:</strong> दर ५ दिवसांनी फक्त २ तासांसाठी — मध्यरात्री २–४ वाजता पाणी येते. वृद्ध, मुले आणि नोकरदारांचे प्रचंड हाल होत आहेत.
+  </div>
+
+  <div class="section-label">Email Preview — Collector, Raigad</div>
+  <div class="preview-card">
+    <div class="card-header">
+      <div class="gmail-dot" style="background:#EA4335;"></div>
+      <div class="gmail-dot" style="background:#FBBC04;"></div>
+      <div class="gmail-dot" style="background:#34A853;"></div>
+      <span>Gmail Compose — Pre-filled</span>
+    </div>
+    <div class="email-fields">
+      <div class="field-row">
+        <span class="field-label">To</span>
+        <span class="field-value to-addr">collector.raigad@maharashtra.gov.in</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Subject</span>
+        <span class="field-value subject-val">वाशी (ता. पेण, पिन - ४०२१०७) येथील अत्यंत विस्कळीत व मध्यरात्री होणाऱ्या पाणीपुरवठ्याबाबत तातडीची तक्रार</span>
+      </div>
+      <div class="field-row" style="flex-direction: column;">
+        <span class="field-label" style="margin-bottom: 6px;">Body</span>
+        <div class="body-preview">महोदय,
+
+मी वाशी, तालुका पेण, जिल्हा रायगड (पिन - ४०२१०७) येथील रहिवासी आहे. या पत्राद्वारे मी आमच्या गावातील गंभीर पाणी समस्येकडे आपले लक्ष वेधू इच्छितो.
+
+आमच्या गावात पाणीपुरवठा वेळेवर होत नाही. पाणी दर ५ दिवसांनी फक्त २ तासांसाठी सोडले जाते. सर्वात मोठी समस्या म्हणजे हे पाणी मध्यरात्री २, ३ किंवा ४ वाजता येते. यामुळे लहान मुले, वृद्ध आणि नोकरदार वर्गाची झोपमोड होऊन प्रचंड शारीरिक आणि मानसिक त्रास होत आहे.
+
+कृपया या प्रकरणाची तातडीने दखल घेऊन आमच्या गावाला सुरळीत, दररोज आणि योग्य वेळेत पाणीपुरवठा होईल याची व्यवस्था करावी ही नम्र विनंती.
+
+आपला नम्र,
+[तुमचे नाव]
+मु. पो. वाशी, ता. पेण, जि. रायगड - ४०२१०७
+[तुमचा मोबाईल नंबर]</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">एका क्लिकमध्ये Gmail उघडा</div>
+  <div class="cta-group">
+    <a class="btn btn-primary" id="btn-collector" href="#" onclick="openGmail('collector'); return false;">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      जिल्हाधिकारी रायगड यांना ईमेल
+    </a>
+    <a class="btn btn-collector" id="btn-ceo" href="#" onclick="openGmail('ceo'); return false;">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      CEO जिल्हा परिषद यांना ईमेल
+    </a>
+  </div>
+
+  <div class="divider">किंवा</div>
+  <br/>
+
+  <div class="section-label">Twitter / X वर तक्रार</div>
+  <div class="preview-card" style="margin-bottom:10px;">
+    <div class="email-fields">
+      <div class="field-row" style="flex-direction:column;">
+        <span class="field-label" style="margin-bottom:6px;">Tweet Draft</span>
+        <div class="body-preview" id="tweet-text">पेण तालुक्यातील वाशी (पिन: 402107) गावात दर ५ दिवसांनी फक्त २ तासांसाठी तेही मध्यरात्री २-४ वाजता पाणी येते. ग्रामस्थांचे प्रचंड हाल होत आहेत. कृपया प्रशासनाने तातडीने लक्ष घालून सुरळीत पाणीपुरवठा करावा. @CollectorRaigad @InfoRaigad @CMOMaharashtra</div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-group" style="margin-bottom:24px;">
+    <a class="btn btn-outline" href="#" onclick="copyTweet(); return false;">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      <span id="copy-label">Tweet कॉपी करा</span>
+    </a>
+    <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=%E0%A4%AA%E0%A5%87%E0%A4%A3%20%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%80%E0%A4%B2%20%E0%A4%B5%E0%A4%BE%E0%A4%B6%E0%A5%80%20(402107)%20%E0%A4%A6%E0%A4%B0%20%E0%A5%AB%20%E0%A4%A6%E0%A4%BF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%A8%E0%A5%80%20%E0%A4%AE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%AA%E0%A4%BE%E0%A4%A3%E0%A5%80%20%E0%A4%AF%E0%A5%87%E0%A4%A4%E0%A5%87.%20%40CollectorRaigad%20%40CMOMaharashtra" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      X वर थेट शेअर करा
+    </a>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 आपले सरकार पोर्टल — सर्वात प्रभावी मार्ग</strong>
+    तक्रार नोंदवल्यावर Tracking Number मिळतो. प्रत्येक तक्रारीचा follow-up करता येतो. सरकारी यंत्रणेवर कायदेशीर दबाव पडतो.
+  </div>
+
+  <div class="section-label">इतर तक्रार पोर्टल</div>
+  <div class="portal-card">
+    <h3>🏛 आपले सरकार — महाराष्ट्र</h3>
+    <p>विभाग: <strong>पाणी पुरवठा आणि स्वच्छता / जिल्हा परिषद, रायगड</strong></p>
+    <p><a href="https://grievances.maharashtra.gov.in" target="_blank">grievances.maharashtra.gov.in →</a></p>
+  </div>
+  <div class="portal-card">
+    <h3>📞 CM Helpline — 1800-120-8040</h3>
+    <p>मुख्यमंत्री हेल्पलाइन — टोल-फ्री, 24x7 उपलब्ध</p>
+  </div>
+
+  <br/>
+  <div class="footer">
+    <p>वाशी, ता. पेण, जि. रायगड — PIN 402107</p>
+    <p style="margin-top:4px;">सर्व तक्रारी एकट्याने नाही, गावकऱ्यांनी एकत्र नोंदवल्यास प्रभाव जास्त होतो.</p>
+  </div>
+
+</div>
+
+<script>
+  const BODY = `महोदय,
+
+मी वाशी, तालुका पेण, जिल्हा रायगड (पिन - ४०२१०७) येथील रहिवासी आहे. या पत्राद्वारे मी आमच्या गावातील गंभीर पाणी समस्येकडे आपले लक्ष वेधू इच्छितो.
+
+आमच्या गावात पाणीपुरवठा वेळेवर होत नाही. पाणी दर ५ दिवसांनी फक्त २ तासांसाठी सोडले जाते. सर्वात मोठी समस्या म्हणजे हे पाणी मध्यरात्री २, ३ किंवा ४ वाजता येते. यामुळे लहान मुले, वृद्ध आणि नोकरदार वर्गाची झोपमोड होऊन प्रचंड शारीरिक आणि मानसिक त्रास होत आहे.
+
+कृपया या प्रकरणाची तातडीने दखल घेऊन आमच्या गावाला सुरळीत, दररोज आणि योग्य वेळेत पाणीपुरवठा होईल याची व्यवस्था करावी ही नम्र विनंती.
+
+आपला नम्र,
+[तुमचे नाव]
+मु. पो. वाशी, ता. पेण, जि. रायगड - ४०२१०७
+[तुमचा मोबाईल नंबर]`;
+
+  const SUBJECT = 'वाशी (ता. पेण, पिन - ४०२१०७) येथील अत्यंत विस्कळीत व मध्यरात्री होणाऱ्या पाणीपुरवठ्याबाबत तातडीची तक्रार';
+
+  const recipients = {
+    collector: 'collector.raigad@maharashtra.gov.in',
+    ceo: 'ceo.raigad@maharashtra.gov.in'
+  };
+
+  function openGmail(type) {
+    const to = recipients[type];
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1'
+      + '&to=' + encodeURIComponent(to)
+      + '&su=' + encodeURIComponent(SUBJECT)
+      + '&body=' + encodeURIComponent(BODY);
+    window.open(url, '_blank');
+  }
+
+  function copyTweet() {
+    const text = document.getElementById('tweet-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const label = document.getElementById('copy-label');
+      label.textContent = '✓ कॉपी झाले!';
+      setTimeout(() => label.textContent = 'Tweet कॉपी करा', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
