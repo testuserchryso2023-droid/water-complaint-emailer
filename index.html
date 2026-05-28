@@ -255,6 +255,57 @@
       line-height: 1.8;
     }
 
+    .email-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 520px) {
+      .email-grid { grid-template-columns: 1fr; }
+      .email-card[style*="grid-column"] { grid-column: 1 !important; }
+    }
+    .email-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .email-card-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid;
+      width: fit-content;
+      margin-bottom: 2px;
+    }
+    .email-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .email-card-addr {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: monospace;
+      word-break: break-all;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .email-card .btn {
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
     @media (min-width: 480px) {
       .cta-group { flex-direction: row; flex-wrap: wrap; }
       .btn { flex: 1; min-width: 180px; }
@@ -318,15 +369,77 @@
   </div>
 
   <div class="section-label">एका क्लिकमध्ये Gmail उघडा</div>
-  <div class="cta-group">
-    <a class="btn btn-primary" id="btn-collector" href="#" onclick="openGmail('collector'); return false;">
-      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      जिल्हाधिकारी रायगड यांना ईमेल
-    </a>
-    <a class="btn btn-collector" id="btn-ceo" href="#" onclick="openGmail('ceo'); return false;">
-      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      CEO जिल्हा परिषद यांना ईमेल
-    </a>
+
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">📌 प्रत्येक बटण दाबल्यावर Gmail उघडेल — To, Subject, Body आधीच भरलेले असेल. फक्त तुमचे नाव टाका आणि Send करा.</div>
+
+  <div class="email-grid">
+
+    <div class="email-card">
+      <div class="email-card-badge" style="background:#FFF3EB;color:#7a3000;border-color:#FFAD7A;">जिल्हा स्तर</div>
+      <div class="email-card-title">जिल्हाधिकारी, रायगड</div>
+      <div class="email-card-addr">collector.raigad@maharashtra.gov.in</div>
+      <a class="btn btn-primary" href="#" onclick="openGmail('collector'); return false;">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Gmail मध्ये उघडा
+      </a>
+    </div>
+
+    <div class="email-card">
+      <div class="email-card-badge" style="background:#EEF2FF;color:#1e3a8a;border-color:#bfdbfe;">जिल्हा स्तर</div>
+      <div class="email-card-title">CEO, जिल्हा परिषद रायगड</div>
+      <div class="email-card-addr">ceo.raigad@maharashtra.gov.in</div>
+      <a class="btn btn-collector" href="#" onclick="openGmail('ceo'); return false;">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Gmail मध्ये उघडा
+      </a>
+    </div>
+
+    <div class="email-card">
+      <div class="email-card-badge" style="background:#EDFAED;color:#14532d;border-color:#bbf7d0;">तालुका स्तर</div>
+      <div class="email-card-title">गटविकास अधिकारी (BDO), पेण</div>
+      <div class="email-card-addr">bdo.pen@maharashtra.gov.in</div>
+      <a class="btn btn-cmo" href="#" onclick="openGmail('bdo'); return false;">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Gmail मध्ये उघडा
+      </a>
+    </div>
+
+    <div class="email-card">
+      <div class="email-card-badge" style="background:#EDFAED;color:#14532d;border-color:#bbf7d0;">तालुका स्तर</div>
+      <div class="email-card-title">तहसीलदार, पेण</div>
+      <div class="email-card-addr">tahsildar.pen@maharashtra.gov.in</div>
+      <a class="btn btn-cmo" href="#" onclick="openGmail('tahsildar'); return false;">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Gmail मध्ये उघडा
+      </a>
+    </div>
+
+    <div class="email-card" style="grid-column: 1 / -1;">
+      <div class="email-card-badge" style="background:#F5F3FF;color:#4c1d95;border-color:#ddd6fe;">राज्य स्तर</div>
+      <div class="email-card-title">पाणी पुरवठा व स्वच्छता विभाग, महाराष्ट्र शासन</div>
+      <div class="email-card-addr">wssd@maharashtra.gov.in &nbsp;|&nbsp; secretary.wssd@maharashtra.gov.in</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" style="background:#7c3aed;color:#fff;flex:1;min-width:160px;" href="#" onclick="openGmail('wssd'); return false;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          wssd@ ला ईमेल
+        </a>
+        <a class="btn" style="background:#5b21b6;color:#fff;flex:1;min-width:160px;" href="#" onclick="openGmail('wssd_sec'); return false;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Secretary ला ईमेल
+        </a>
+      </div>
+    </div>
+
+    <div class="email-card" style="grid-column: 1 / -1;">
+      <div class="email-card-badge" style="background:#FFF7ED;color:#7c2d12;border-color:#fed7aa;">एकाच वेळी सर्वांना</div>
+      <div class="email-card-title">🚀 सर्व अधिकाऱ्यांना एकत्र CC करून ईमेल</div>
+      <div class="email-card-addr">collector + ceo.raigad + bdo.pen + tahsildar.pen + wssd + secretary.wssd — सर्व To मध्ये</div>
+      <a class="btn" style="background:#dc2626;color:#fff;" href="#" onclick="openGmail('all'); return false;">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        सर्वांना एकत्र ईमेल करा
+      </a>
+    </div>
+
   </div>
 
   <div class="divider">किंवा</div>
@@ -394,15 +507,28 @@
 
   const recipients = {
     collector: 'collector.raigad@maharashtra.gov.in',
-    ceo: 'ceo.raigad@maharashtra.gov.in'
+    ceo: 'ceo.raigad@maharashtra.gov.in',
+    bdo: 'bdo.pen@maharashtra.gov.in',
+    tahsildar: 'tahsildar.pen@maharashtra.gov.in',
+    wssd: 'wssd@maharashtra.gov.in',
+    wssd_sec: 'secretary.wssd@maharashtra.gov.in'
   };
 
   function openGmail(type) {
-    const to = recipients[type];
-    const url = 'https://mail.google.com/mail/?view=cm&fs=1'
-      + '&to=' + encodeURIComponent(to)
-      + '&su=' + encodeURIComponent(SUBJECT)
-      + '&body=' + encodeURIComponent(BODY);
+    const base = 'https://mail.google.com/mail/?view=cm&fs=1';
+    let url;
+    if (type === 'all') {
+      const allTo = [recipients.collector, recipients.ceo, recipients.bdo, recipients.tahsildar, recipients.wssd, recipients.wssd_sec].join(',');
+      url = base
+        + '&to=' + encodeURIComponent(allTo)
+        + '&su=' + encodeURIComponent(SUBJECT)
+        + '&body=' + encodeURIComponent(BODY);
+    } else {
+      url = base
+        + '&to=' + encodeURIComponent(recipients[type])
+        + '&su=' + encodeURIComponent(SUBJECT)
+        + '&body=' + encodeURIComponent(BODY);
+    }
     window.open(url, '_blank');
   }
 
